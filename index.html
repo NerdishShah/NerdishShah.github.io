@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shahul Hameed Mohamed Yaseen — Lead QA &amp; AI/LLM Evaluation Engineer</title>
-  <meta name="description" content="Portfolio of Shahul Hameed Mohamed Yaseen, Lead QA &amp; AI/LLM Evaluation Engineer based in Dubai, UAE. 15+ years in quality assurance, RAG and agent testing, AI security testing, and test automation.">
+  <meta name="description" content="Portfolio of Shahul Hameed Mohamed Yaseen, Lead QA &amp; AI/LLM Evaluation Engineer based in Dubai, UAE, presented as an interactive Playwright &amp; AI-Eval test report. 15+ years in quality assurance, RAG and agent testing, AI security testing, and test automation.">
   <meta name="author" content="Shahul Hameed Mohamed Yaseen">
   <link rel="canonical" href="https://nerdishshah.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#0b1120">
-  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0d1117">
+  <meta property="og:type" content="profile">
   <meta property="og:title" content="Shahul Hameed Mohamed Yaseen — Lead QA &amp; AI/LLM Evaluation Engineer">
   <meta property="og:description" content="15+ years in QA and test automation, now specialized in testing generative-AI systems: RAG pipeline quality, LLM evaluation, agent testing, and AI security testing. Dubai, UAE · open to remote &amp; relocation.">
   <meta property="og:url" content="https://nerdishshah.github.io/">
@@ -25,8 +25,7 @@
     (function () {
       try {
         var t = localStorage.getItem("theme");
-        if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
       } catch (e) {}
     })();
   </script>
@@ -34,346 +33,564 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#top" aria-label="Home">
-        <span class="brand-mark" aria-hidden="true">SH</span>
-        <span class="brand-text">Shahul Hameed</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#stack">Stack</a>
+  <!-- ===== Playwright-style report status bar ===== -->
+  <div class="runbar" id="runbar" data-state="running">
+    <div class="runbar-progress" aria-hidden="true"><span id="run-progress"></span></div>
+    <div class="wrap runbar-inner">
+      <a class="runbar-brand" href="#top"><span class="brand-mark" aria-hidden="true">SH</span><span>shahul-ai-qe</span></a>
+      <nav class="runbar-nav" aria-label="Report sections">
+        <a href="#summary">Summary</a>
+        <a href="#stack">AI-Eval Stack</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#credentials">Credentials</a>
         <a href="#contact">Contact</a>
       </nav>
-      <div class="nav-actions">
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
-          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        </button>
-        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <div class="runbar-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle theme">
+          <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
       </div>
     </div>
-    <div class="mobile-menu" id="mobile-menu" hidden>
-      <a href="#stack">Stack</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#credentials">Credentials</a>
-      <a href="#contact">Contact</a>
+  </div>
+
+  <div class="suitebar" role="status" aria-live="polite">
+    <div class="wrap suitebar-inner">
+      <span class="suite-status">
+        <span class="suite-icon" aria-hidden="true"><span class="spinner"></span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+        <strong id="run-label">24 passed</strong>
+      </span>
+      <span class="suite-chip"><b>0</b> failed</span>
+      <span class="suite-chip"><b>0</b> flaky</span>
+      <span class="suite-chip suite-chip-exp">15+ yrs</span>
+      <button class="rerun" id="rerun" type="button" title="Re-run suite">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        Re-run
+      </button>
+      <span class="suite-path"><span class="hide-sm">tests/</span>shahul-ai-qe.report.spec.ts</span>
     </div>
-  </header>
+  </div>
 
   <main id="main">
-    <!-- HERO -->
+    <!-- ===== HERO ===== -->
     <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Dubai, UAE · UAE Golden Visa holder · Open to remote &amp; relocation</p>
-          <h1>Shahul Hameed<br><span class="muted-name">Mohamed Yaseen</span></h1>
+          <p class="report-kicker"><span class="k-dot" aria-hidden="true"></span>Playwright &amp; AI-Eval Report · <span id="hero-result">24 passed · 0 failed</span></p>
+          <h1>Shahul Hameed <span class="name-2">Mohamed Yaseen</span></h1>
           <p class="headline">Lead QA <span class="amp">&amp;</span> AI/LLM Evaluation Engineer</p>
+          <p class="location"><span class="loc-pin" aria-hidden="true">◉</span> Dubai, UAE · UAE Golden Visa · Open to remote &amp; relocation</p>
           <p class="lede">Quality assurance and test automation leader with 15+ years across aviation, banking, and enterprise software, now specialized in testing generative-AI systems. Led QA teams of 20+ engineers and pioneered AI-driven quality engineering at Emirates.</p>
           <div class="cta">
             <a class="btn btn-primary" href="mailto:shahulhameedmy@gmail.com">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
               Email me
             </a>
             <a class="btn" href="https://www.linkedin.com/in/shahulhameedmy" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg>
               LinkedIn
             </a>
             <a class="btn" href="https://github.com/NerdishShah" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
               GitHub
             </a>
           </div>
         </div>
 
-        <aside class="hero-card" aria-label="Focus areas">
-          <div class="term-bar"><span></span><span></span><span></span><code>ai-qe.eval</code></div>
-          <pre class="term"><code><span class="c"># evaluating non-deterministic LLM outputs</span>
-<span class="k">system</span>: HR-policy RAG chatbot
-<span class="k">checks</span>:
-  - retrieval relevance
-  - chunk quality
-  - end-to-end answer accuracy
-  - multi-turn context &amp; memory retrieval
-<span class="k">security</span>:
-  - prompt injection (direct/indirect)
-  - PII &amp; sensitive-data leakage
-  - system-prompt disclosure
-  - guardrail verification
-<span class="ok">status</span>: quality boundaries defined ✓</code></pre>
+        <aside class="eval-card" aria-label="AI evaluation profile">
+          <div class="eval-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><code>ai-eval.config.ts</code><span class="eval-state" id="eval-state">passed ✓</span></div>
+          <pre class="eval-code"><code><span class="c">// non-deterministic LLM output checks</span>
+<span class="k">system</span>:  HR-policy RAG chatbot
+<span class="k">eval</span>: [
+  retrieval relevance · chunk quality,
+  end-to-end answer accuracy,
+  multi-turn context &amp; memory retrieval,
+  prompt regression
+]
+<span class="k">security</span>: [
+  prompt injection (direct/indirect),
+  PII &amp; sensitive-data leakage,
+  system-prompt disclosure, guardrails
+]
+<span class="k">agentic</span>:  Playwright MCP + Claude Code
+<span class="ok">expect(qualityBoundaries).toBeDefined()</span> <span class="ok">✓</span></code></pre>
         </aside>
       </div>
-
-      <div class="wrap">
-        <ul class="stats" aria-label="Career highlights">
-          <li><strong>15+</strong><span>years in QA &amp; test automation</span></li>
-          <li><strong>20+</strong><span>QA engineers led at Emirates</span></li>
-          <li><strong>~35%</strong><span>less manual test-authoring effort via agentic AI automation</span></li>
-          <li><strong>1000+</strong><span>regression cases automated across web &amp; mobile</span></li>
-        </ul>
-      </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="section" id="about">
-      <div class="wrap two-col">
-        <div>
-          <p class="section-kicker">About</p>
-          <h2>Turning fuzzy AI quality into business-aligned metrics</h2>
-        </div>
-        <div class="prose">
-          <p>I evaluate non-deterministic LLM outputs, RAG pipeline quality (retrieval relevance, chunk quality, end-to-end answer accuracy), prompt regression, conversational context, and AI security (prompt injection, data leakage, output safety). My goal is to lower defect-escape rates while fostering a blameless, quality-first culture.</p>
-          <p>I advocate building agentic AI testing on Claude Code (MCP, subagents, headless CI) rather than bespoke or vendor-locked platforms.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- STACK -->
-    <section class="section alt" id="stack">
+    <!-- ===== FILTER TOOLBAR ===== -->
+    <div class="toolbar-wrap">
       <div class="wrap">
-        <p class="section-kicker">Skills</p>
-        <h2>AI-QE &amp; Core Stack</h2>
-        <div class="grid cards">
-          <article class="card">
-            <h3><span class="tag">01</span>AI / LLM &amp; GenAI Testing</h3>
+        <div class="toolbar" role="search" aria-label="Filter report">
+          <div class="filters" role="group" aria-label="Filter by tag">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter" type="button" data-filter="ai-eval" aria-pressed="false">@ai-eval</button>
+            <button class="filter" type="button" data-filter="playwright" aria-pressed="false">@playwright</button>
+            <button class="filter" type="button" data-filter="security" aria-pressed="false">@security</button>
+            <button class="filter" type="button" data-filter="leadership" aria-pressed="false">@leadership</button>
+            <button class="filter" type="button" data-filter="projects" aria-pressed="false">@projects</button>
+            <button class="filter" type="button" data-filter="experience" aria-pressed="false">@experience</button>
+          </div>
+          <div class="toolbar-right">
+            <label class="search">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span class="sr-only">Filter tests</span>
+              <input id="search" type="search" placeholder="Filter tests, e.g. RAG" autocomplete="off">
+            </label>
+            <button class="tool-btn" id="expand-toggle" type="button" aria-pressed="false">Expand all</button>
+          </div>
+        </div>
+        <p class="filter-status" id="filter-status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="wrap report">
+
+      <!-- ===== summary.spec.ts ===== -->
+      <section class="spec" id="summary" aria-labelledby="summary-h">
+        <div class="spec-head">
+          <h2 id="summary-h">Summary <code class="spec-file">summary.spec.ts</code></h2>
+          <span class="spec-count" data-count></span>
+        </div>
+
+        <details class="test" data-tags="ai-eval leadership experience" open>
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">About — Lead QA &amp; AI/LLM Evaluation Engineer</span>
+            <span class="tags"><span class="tag">@ai-eval</span><span class="tag">@leadership</span></span>
+            <span class="test-meta"><span class="meta-main">15+ yrs</span><span class="meta-sub">Dubai, UAE</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
+            <p class="prose">I evaluate non-deterministic LLM outputs, RAG pipeline quality (retrieval relevance, chunk quality, end-to-end answer accuracy), prompt regression, conversational context, and AI security (prompt injection, data leakage, output safety). My goal is to lower defect-escape rates while fostering a blameless, quality-first culture.</p>
+            <p class="prose">I advocate building agentic AI testing on Claude Code (MCP, subagents, headless CI) rather than bespoke or vendor-locked platforms.</p>
+            <ul class="stats" aria-label="Career highlights">
+              <li><strong>15+</strong><span>yrs QA &amp; test automation</span></li>
+              <li><strong>20+</strong><span>QA team led at Emirates</span></li>
+              <li><strong>~35%</strong><span>less manual test authoring</span></li>
+              <li><strong>1000+</strong><span>automated regression cases</span></li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- ===== ai-eval-stack.spec.ts ===== -->
+      <section class="spec" id="stack" aria-labelledby="stack-h">
+        <div class="spec-head">
+          <h2 id="stack-h">AI-Eval Stack <code class="spec-file">ai-eval-stack.spec.ts</code></h2>
+          <span class="spec-count" data-count></span>
+        </div>
+
+        <details class="test" data-tags="ai-eval" open>
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">AI / LLM &amp; GenAI Testing</span>
+            <span class="tags"><span class="tag">@ai-eval</span><span class="tag">@rag</span><span class="tag">@agents</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
             <ul class="chips">
               <li>RAG pipeline testing</li><li>Retrieval precision/recall</li><li>Chunk quality</li><li>End-to-end answer accuracy</li><li>LLM evaluation (DeepEval)</li><li>Custom quality metrics</li><li>Human-in-the-loop pipelines</li><li>Prompt regression testing</li><li>Non-deterministic output validation</li><li>Conversational context &amp; memory-retrieval testing</li><li>Agent testing</li><li>Tool-call reliability</li><li>Decision-path validation</li><li>Loop detection</li>
             </ul>
-          </article>
-          <article class="card">
-            <h3><span class="tag">02</span>AI Security Testing</h3>
+          </div>
+        </details>
+
+        <details class="test" data-tags="ai-eval security">
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">AI Security Testing</span>
+            <span class="tags"><span class="tag">@security</span><span class="tag">@ai-eval</span><span class="tag">@red-team</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
             <ul class="chips">
               <li>Prompt injection &amp; jailbreak testing (direct/indirect)</li><li>PII &amp; sensitive-data leakage probes</li><li>System-prompt disclosure checks</li><li>Hallucination / toxicity / bias detection</li><li>Guardrail verification</li><li>Content-policy compliance</li>
             </ul>
-          </article>
-          <article class="card">
-            <h3><span class="tag">03</span>Agentic AI Tooling</h3>
+          </div>
+        </details>
+
+        <details class="test" data-tags="ai-eval playwright">
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">Agentic AI Tooling</span>
+            <span class="tags"><span class="tag">@agentic</span><span class="tag">@playwright</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
             <ul class="chips">
               <li>Playwright MCP</li><li>Playwright CLI</li><li>Claude Code</li><li>GitHub Copilot</li><li>Claude (Opus/Sonnet)</li>
             </ul>
-          </article>
-          <article class="card">
-            <h3><span class="tag">04</span>Test Automation</h3>
+          </div>
+        </details>
+
+        <details class="test" data-tags="playwright">
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">Test Automation</span>
+            <span class="tags"><span class="tag">@playwright</span><span class="tag">@automation</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
             <ul class="chips">
               <li>Playwright</li><li>Selenium WebDriver</li><li>WebdriverIO</li><li>Appium</li><li>TestNG</li><li>JUnit</li><li>Cucumber (BDD)</li><li>Karate</li><li>Jest</li><li>Mocha</li><li>RestAssured</li><li>Postman</li>
             </ul>
-            <p class="sub">Languages</p>
+            <p class="sub-label">Languages</p>
             <ul class="chips mono">
               <li>Java</li><li>JavaScript</li><li>Python</li><li>Groovy</li><li>SQL</li>
             </ul>
-          </article>
-          <article class="card">
-            <h3><span class="tag">05</span>API &amp; Performance</h3>
+          </div>
+        </details>
+
+        <details class="test" data-tags="ai-eval">
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">API &amp; Performance</span>
+            <span class="tags"><span class="tag">@api</span><span class="tag">@performance</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
             <ul class="chips">
               <li>Contract testing</li><li>Integration testing</li><li>Load testing</li><li>RestAssured</li><li>Postman</li><li>PACT</li><li>WireMock</li><li>JMeter</li><li>Gatling</li><li>K6</li>
             </ul>
             <p class="note">Latency-percentile, token-usage &amp; cost-per-request analysis for AI workloads.</p>
-          </article>
-          <article class="card">
-            <h3><span class="tag">06</span>Security, CI/CD, Cloud &amp; Observability</h3>
+          </div>
+        </details>
+
+        <details class="test" data-tags="security">
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">Security, CI/CD, Cloud &amp; Observability</span>
+            <span class="tags"><span class="tag">@security</span><span class="tag">@ci-cd</span><span class="tag">@cloud</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
             <ul class="chips">
               <li>OWASP ZAP</li><li>Burp Suite</li><li>SonarQube</li><li>Jenkins</li><li>Git</li><li>GitHub Actions</li><li>AWS</li><li>Azure</li><li>Docker</li><li>Kubernetes</li><li>OpenShift</li><li>ELK Stack</li>
             </ul>
-          </article>
-          <article class="card wide">
-            <h3><span class="tag">07</span>Process &amp; Leadership</h3>
+          </div>
+        </details>
+
+        <details class="test" data-tags="leadership">
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">Process &amp; Leadership</span>
+            <span class="tags"><span class="tag">@leadership</span><span class="tag">@process</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
             <ul class="chips">
               <li>QE strategy</li><li>Test architecture</li><li>Team leadership &amp; mentoring</li><li>Agile/Scrum</li><li>SDLC</li><li>Risk-based testing</li><li>Quality metrics &amp; business-outcome reporting</li><li>JIRA</li><li>Confluence</li>
             </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="section" id="projects">
-      <div class="wrap">
-        <p class="section-kicker">Projects</p>
-        <h2>Featured Work</h2>
-
-        <article class="feature">
-          <div class="feature-head">
-            <p class="badge">Personal project</p>
-            <h3>Nexus Hiring <span>— Technical Assessment Platform</span></h3>
           </div>
-          <ul class="bullets">
-            <li>Built a Playwright-based technical-assessment platform for hiring test-automation engineers — auto-provisions a per-candidate GitHub Codespace with randomized coding challenges (UI and API tracks, multiple languages).</li>
-            <li>Runs hidden mutation-based grading server-side and auto-revokes candidate access on expiry — fully automated candidate lifecycle.</li>
-            <li>Engineered with zero external database (state encoded in repo names/git) and zero paid seats — deliberately low-cost, low-ops.</li>
-            <li>Automated the full SDLC and STLC with Claude Code (Anthropic's agentic coding CLI) — AI-driven development, test generation, and execution — a working proof of the "build agentic automation on Claude Code, not vendor-locked AI" approach.</li>
-          </ul>
-          <ul class="chips mono">
-            <li>Node.js</li><li>Fastify</li><li>React/Vite</li><li>GitHub API</li><li>Playwright</li><li>Claude Code</li>
-          </ul>
-        </article>
+        </details>
+      </section>
 
-        <h3 class="subhead">Open-source work on GitHub</h3>
-        <div class="grid repos">
-          <a class="repo" href="https://github.com/NerdishShah/playwright-cli-jev-bakeoff" target="_blank" rel="noopener">
-            <div class="repo-top"><span class="repo-name">playwright-cli-jev-bakeoff</span><span class="lang">Python</span></div>
-            <p>Reproducible harness comparing Playwright CLI only, Playwright CLI + Jev, and Playwright MCP on the same goals across a Mini Kanban app and a dense Shopify storefront.</p>
-            <span class="repo-link">View repository →</span>
-          </a>
-          <a class="repo" href="https://github.com/NerdishShah/playwright-cli-laya-bakeoff" target="_blank" rel="noopener">
-            <div class="repo-top"><span class="repo-name">playwright-cli-laya-bakeoff</span><span class="lang">Python</span></div>
-            <p>Adds a Playwright CLI + Laya (local CPU) arm to the same Shopify bake-off, with measured wall-clock, cart verification, and cost results.</p>
-            <span class="repo-link">View repository →</span>
-          </a>
-          <a class="repo" href="https://github.com/NerdishShah/emiratesred-e2e-ui-pw" target="_blank" rel="noopener">
-            <div class="repo-top"><span class="repo-name">emiratesred-e2e-ui-pw</span><span class="lang">JavaScript</span></div>
-            <p>End-to-end tests for the emiratesred.com website with Playwright and Allure reporting.</p>
-            <span class="repo-link">View repository →</span>
-          </a>
-          <a class="repo" href="https://github.com/NerdishShah/quick-qr-android" target="_blank" rel="noopener">
-            <div class="repo-top"><span class="repo-name">quick-qr-android</span><span class="lang">Kotlin</span></div>
-            <p>Quick QR — Android QR code scanner built with Jetpack Compose, CameraX, and ML Kit: open links, copy, scan history, and optional passkey hand-off.</p>
-            <span class="repo-link">View repository →</span>
-          </a>
+      <!-- ===== projects.spec.ts ===== -->
+      <section class="spec" id="projects" aria-labelledby="projects-h">
+        <div class="spec-head">
+          <h2 id="projects-h">Featured Work <code class="spec-file">projects.spec.ts</code></h2>
+          <span class="spec-count" data-count></span>
         </div>
-        <p class="more"><a href="https://github.com/NerdishShah" target="_blank" rel="noopener">See all repositories on GitHub →</a></p>
-      </div>
-    </section>
 
-    <!-- EXPERIENCE -->
-    <section class="section alt" id="experience">
-      <div class="wrap">
-        <p class="section-kicker">Career</p>
-        <h2>Experience</h2>
-        <ol class="timeline">
-          <li class="tl-item">
-            <div class="tl-meta"><span class="tl-date">Feb 2023 – Jan 2026</span><span class="tl-loc">Dubai, UAE</span></div>
-            <div class="tl-body">
-              <h3>Lead Quality Assurance Engineer</h3>
-              <p class="tl-co">Emirates</p>
-              <ul class="bullets">
-                <li>Led a multidisciplinary QA team of 20+ engineers, owning test strategy and automation architecture across Emirates' digital platforms and, latterly, its generative-AI initiatives.</li>
-                <li>Owned QA for an HR-policy conversational AI chatbot (Retrieval-Augmented Generation) — validated retrieval relevance, chunk quality, and end-to-end answer accuracy against the HR knowledge base, and tested conversational context maintenance and memory-retrieval accuracy across multi-turn flows.</li>
-                <li>Designed evaluation approaches for LLM outputs where exact-match assertions fail — established "good enough" quality boundaries, custom scoring metrics, human-in-the-loop review, and prompt regression detection across diverse inputs.</li>
-                <li>Executed prompt injection and jailbreak attempts (direct/indirect), PII and sensitive-HR-data leakage probes, and system-prompt disclosure checks; validated output safety (hallucination, toxicity, bias, content-policy) and verified guardrails actually held.</li>
-                <li>Pioneered agentic AI testing for the SkyExpress platform — integrated Playwright MCP with Claude (Opus for test planning, Sonnet for test-case authoring and self-healing) via GitHub Copilot and Claude Code, enabling AI-agent-driven browser automation and cutting manual test-authoring effort ~35%.</li>
-                <li>Established quality metrics that connect to business outcomes (defect-escape rate, user-reported issues, AI-specific quality indicators) rather than vanity pass/fail counts, and drove ~35% gains in team efficiency.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <div class="tl-meta"><span class="tl-date">Dec 2021 – Jan 2023</span><span class="tl-loc">Dubai, UAE</span></div>
-            <div class="tl-body">
-              <h3>Senior Quality Assurance Engineer</h3>
-              <p class="tl-co">SHRAS IT Solutions <span>· Client: Aviation / Emirates</span></p>
-              <ul class="bullets">
-                <li>Designed and maintained the test automation framework securing quality and reliability of the airline's digital systems.</li>
-                <li>Authored detailed test plans and multi-layer test scenarios; improved coverage and execution efficiency through automation.</li>
-                <li>Enforced data integrity with SQL-based database testing and conducted cross-platform usability testing.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <div class="tl-meta"><span class="tl-date">Apr 2021 – Dec 2021</span><span class="tl-loc">Chennai, India</span></div>
-            <div class="tl-body">
-              <h3>Senior Staff Engineer, Quality Engineering</h3>
-              <p class="tl-co">Altimetrik India Pvt Ltd</p>
-              <ul class="bullets">
-                <li>Built a scalable Selenium WebDriver framework (Page Object Model), improving test maintenance and execution efficiency by 40%.</li>
-                <li>Automated 1000+ regression cases across web and mobile, cutting testing time 70% with no loss of quality.</li>
-                <li>Delivered a centralized SQL-based test data management solution; improved defect resolution time 25%.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <div class="tl-meta"><span class="tl-date">Aug 2018 – Mar 2021</span><span class="tl-loc">Dubai, UAE</span></div>
-            <div class="tl-body">
-              <h3>Automation Test Lead</h3>
-              <p class="tl-co">Emirates NBD</p>
-              <ul class="bullets">
-                <li>Led end-to-end automation framework builds from scratch (RestAssured + Java + TestNG), achieving 100% API test coverage across all service layers.</li>
-                <li>Stood up CI/CD pipelines for API automation in Jenkins, enabling automated execution and reporting.</li>
-                <li>Delivered against the Retail Transformation program, revamping online and mobile banking applications.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <div class="tl-meta"><span class="tl-date">Dec 2017 – Aug 2018</span><span class="tl-loc">Chennai, India</span></div>
-            <div class="tl-body">
-              <h3>Technical Lead</h3>
-              <p class="tl-co">Wipro Ltd</p>
-              <ul class="bullets">
-                <li>Implemented a Jenkins + Docker CI/CD pipeline reaching 90%+ automated test coverage.</li>
-                <li>Scaled performance testing by integrating JMeter with cloud-based load generators; mentored a team of 8 QA engineers.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <div class="tl-meta"><span class="tl-date">May 2016 – Nov 2017</span><span class="tl-loc">Chennai, India</span></div>
-            <div class="tl-body">
-              <h3>Senior Software Automation Engineer</h3>
-              <p class="tl-co">Newt Global</p>
-              <ul class="bullets">
-                <li>Built a custom test reporting framework for real-time visibility into results, defects, and quality metrics; championed BDD with Cucumber, raising testing efficiency 30%.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="tl-item">
-            <div class="tl-meta"><span class="tl-date">Dec 2010 – Apr 2016</span><span class="tl-loc">Chennai, India</span></div>
-            <div class="tl-body">
-              <h3>Senior Software Engineer</h3>
-              <p class="tl-co">HCL Technologies Ltd</p>
-              <ul class="bullets">
-                <li>Introduced TDD across the SDLC (30% defect-rate reduction) and delivered automation that cut testing cycles 40% while sustaining quality.</li>
-              </ul>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
+        <details class="test" data-tags="projects playwright ai-eval" open>
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">Nexus Hiring <span class="title-sub">— Technical Assessment Platform</span></span>
+            <span class="tags"><span class="tag">@projects</span><span class="tag">@playwright</span><span class="tag">@agentic</span></span>
+            <span class="test-meta"><span class="meta-main">personal</span><span class="meta-sub">project</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
+            <ol class="steps">
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Built a Playwright-based technical-assessment platform for hiring test-automation engineers — auto-provisions a per-candidate GitHub Codespace with randomized coding challenges (UI and API tracks, multiple languages).</span></li>
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Runs hidden mutation-based grading server-side and auto-revokes candidate access on expiry — fully automated candidate lifecycle.</span></li>
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Engineered with zero external database (state encoded in repo names/git) and zero paid seats — deliberately low-cost, low-ops.</span></li>
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Automated the full SDLC and STLC with Claude Code (Anthropic's agentic coding CLI) — AI-driven development, test generation, and execution — a working proof of the "build agentic automation on Claude Code, not vendor-locked AI" approach.</span></li>
+            </ol>
+            <ul class="chips mono">
+              <li>Node.js</li><li>Fastify</li><li>React/Vite</li><li>GitHub API</li><li>Playwright</li><li>Claude Code</li>
+            </ul>
+          </div>
+        </details>
 
-    <!-- CREDENTIALS -->
-    <section class="section" id="credentials">
-      <div class="wrap">
-        <p class="section-kicker">Credentials</p>
-        <h2>Certifications &amp; Education</h2>
-        <div class="grid creds">
-          <article class="cred featured">
-            <p class="cred-type">Certification</p>
-            <h3>ISTQB Certified Tester — AI Testing (CT-AI v2.0)</h3>
-            <p class="cred-org">ISTQB</p>
-          </article>
-          <article class="cred">
-            <p class="cred-type">Certification</p>
-            <h3>ISTQB Certified Tester — Foundation Level (CTFL)</h3>
-            <p class="cred-org">ISTQB</p>
-          </article>
-          <article class="cred">
-            <p class="cred-type">Education · 2006–2009</p>
-            <h3>Bachelor of Computer Applications (BCA)</h3>
-            <p class="cred-org">University of Madras</p>
-          </article>
+        <details class="test" data-tags="projects playwright ai-eval">
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title mono-title">playwright-cli-jev-bakeoff</span>
+            <span class="tags"><span class="tag">@projects</span><span class="tag">@playwright</span><span class="tag">@agentic</span></span>
+            <span class="test-meta"><span class="meta-main">Python</span><span class="meta-sub">GitHub repo</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
+            <ol class="steps">
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Reproducible harness comparing Playwright CLI only, Playwright CLI + Jev, and Playwright MCP on the same goals across a Mini Kanban app and a dense Shopify storefront.</span></li>
+            </ol>
+            <a class="repo-link" href="https://github.com/NerdishShah/playwright-cli-jev-bakeoff" target="_blank" rel="noopener">View repository on GitHub <span aria-hidden="true">→</span></a>
+          </div>
+        </details>
+
+        <details class="test" data-tags="projects playwright ai-eval">
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title mono-title">playwright-cli-laya-bakeoff</span>
+            <span class="tags"><span class="tag">@projects</span><span class="tag">@playwright</span><span class="tag">@agentic</span></span>
+            <span class="test-meta"><span class="meta-main">Python</span><span class="meta-sub">GitHub repo</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
+            <ol class="steps">
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Adds a Playwright CLI + Laya (local CPU) arm to the same Shopify bake-off, with measured wall-clock, cart verification, and cost results.</span></li>
+            </ol>
+            <a class="repo-link" href="https://github.com/NerdishShah/playwright-cli-laya-bakeoff" target="_blank" rel="noopener">View repository on GitHub <span aria-hidden="true">→</span></a>
+          </div>
+        </details>
+
+        <details class="test" data-tags="projects playwright">
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title mono-title">emiratesred-e2e-ui-pw</span>
+            <span class="tags"><span class="tag">@projects</span><span class="tag">@playwright</span><span class="tag">@e2e</span></span>
+            <span class="test-meta"><span class="meta-main">JavaScript</span><span class="meta-sub">GitHub repo</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
+            <ol class="steps">
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>End-to-end tests for the emiratesred.com website with Playwright and Allure reporting.</span></li>
+            </ol>
+            <a class="repo-link" href="https://github.com/NerdishShah/emiratesred-e2e-ui-pw" target="_blank" rel="noopener">View repository on GitHub <span aria-hidden="true">→</span></a>
+          </div>
+        </details>
+
+        <details class="test" data-tags="projects">
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title mono-title">quick-qr-android</span>
+            <span class="tags"><span class="tag">@projects</span><span class="tag">@android</span></span>
+            <span class="test-meta"><span class="meta-main">Kotlin</span><span class="meta-sub">GitHub repo</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
+            <ol class="steps">
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Quick QR — Android QR code scanner built with Jetpack Compose, CameraX, and ML Kit: open links, copy, scan history, and optional passkey hand-off.</span></li>
+            </ol>
+            <a class="repo-link" href="https://github.com/NerdishShah/quick-qr-android" target="_blank" rel="noopener">View repository on GitHub <span aria-hidden="true">→</span></a>
+          </div>
+        </details>
+
+        <p class="more"><a href="https://github.com/NerdishShah" target="_blank" rel="noopener">See all repositories on GitHub <span aria-hidden="true">→</span></a></p>
+      </section>
+
+      <!-- ===== experience.spec.ts ===== -->
+      <section class="spec" id="experience" aria-labelledby="experience-h">
+        <div class="spec-head">
+          <h2 id="experience-h">Experience <code class="spec-file">experience.spec.ts</code></h2>
+          <span class="spec-count" data-count></span>
         </div>
-      </div>
-    </section>
 
-    <!-- CONTACT -->
-    <section class="section alt" id="contact">
-      <div class="wrap contact">
-        <p class="section-kicker">Contact</p>
-        <h2>Open to remote Lead QA, AI-QE &amp; LLM Evaluation roles</h2>
-        <p class="lede">Based in Dubai, UAE, and open to remote opportunities and relocation. UAE Golden Visa holder — immediately available, no sponsorship required.</p>
-        <div class="cta center">
-          <a class="btn btn-primary" href="mailto:shahulhameedmy@gmail.com">shahulhameedmy@gmail.com</a>
-          <a class="btn" href="https://www.linkedin.com/in/shahulhameedmy" target="_blank" rel="noopener">linkedin.com/in/shahulhameedmy</a>
-          <a class="btn" href="https://github.com/NerdishShah" target="_blank" rel="noopener">github.com/NerdishShah</a>
+        <details class="test" data-tags="experience ai-eval security leadership playwright" open>
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">Lead Quality Assurance Engineer <span class="title-sub">· Emirates</span></span>
+            <span class="tags"><span class="tag">@experience</span><span class="tag">@ai-eval</span><span class="tag">@security</span><span class="tag">@leadership</span></span>
+            <span class="test-meta"><span class="meta-main">Feb 2023 – Jan 2026</span><span class="meta-sub">Dubai, UAE</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
+            <ol class="steps">
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Led a multidisciplinary QA team of 20+ engineers, owning test strategy and automation architecture across Emirates' digital platforms and, latterly, its generative-AI initiatives.</span></li>
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Owned QA for an HR-policy conversational AI chatbot (Retrieval-Augmented Generation) — validated retrieval relevance, chunk quality, and end-to-end answer accuracy against the HR knowledge base, and tested conversational context maintenance and memory-retrieval accuracy across multi-turn flows.</span></li>
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Designed evaluation approaches for LLM outputs where exact-match assertions fail — established "good enough" quality boundaries, custom scoring metrics, human-in-the-loop review, and prompt regression detection across diverse inputs.</span></li>
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Executed prompt injection and jailbreak attempts (direct/indirect), PII and sensitive-HR-data leakage probes, and system-prompt disclosure checks; validated output safety (hallucination, toxicity, bias, content-policy) and verified guardrails actually held.</span></li>
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Pioneered agentic AI testing for the SkyExpress platform — integrated Playwright MCP with Claude (Opus for test planning, Sonnet for test-case authoring and self-healing) via GitHub Copilot and Claude Code, enabling AI-agent-driven browser automation and cutting manual test-authoring effort ~35%.</span></li>
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Established quality metrics that connect to business outcomes (defect-escape rate, user-reported issues, AI-specific quality indicators) rather than vanity pass/fail counts, and drove ~35% gains in team efficiency.</span></li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="test" data-tags="experience" open>
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">Senior Quality Assurance Engineer <span class="title-sub">· SHRAS IT Solutions · Client: Aviation / Emirates</span></span>
+            <span class="tags"><span class="tag">@experience</span><span class="tag">@automation</span></span>
+            <span class="test-meta"><span class="meta-main">Dec 2021 – Jan 2023</span><span class="meta-sub">Dubai, UAE</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
+            <ol class="steps">
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Designed and maintained the test automation framework securing quality and reliability of the airline's digital systems.</span></li>
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Authored detailed test plans and multi-layer test scenarios; improved coverage and execution efficiency through automation.</span></li>
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Enforced data integrity with SQL-based database testing and conducted cross-platform usability testing.</span></li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="test" data-tags="experience">
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">Senior Staff Engineer, Quality Engineering <span class="title-sub">· Altimetrik India Pvt Ltd</span></span>
+            <span class="tags"><span class="tag">@experience</span><span class="tag">@automation</span></span>
+            <span class="test-meta"><span class="meta-main">Apr 2021 – Dec 2021</span><span class="meta-sub">Chennai, India</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
+            <ol class="steps">
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Built a scalable Selenium WebDriver framework (Page Object Model), improving test maintenance and execution efficiency by 40%.</span></li>
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Automated 1000+ regression cases across web and mobile, cutting testing time 70% with no loss of quality.</span></li>
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Delivered a centralized SQL-based test data management solution; improved defect resolution time 25%.</span></li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="test" data-tags="experience">
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">Automation Test Lead <span class="title-sub">· Emirates NBD</span></span>
+            <span class="tags"><span class="tag">@experience</span><span class="tag">@api</span><span class="tag">@leadership</span></span>
+            <span class="test-meta"><span class="meta-main">Aug 2018 – Mar 2021</span><span class="meta-sub">Dubai, UAE</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
+            <ol class="steps">
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Led end-to-end automation framework builds from scratch (RestAssured + Java + TestNG), achieving 100% API test coverage across all service layers.</span></li>
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Stood up CI/CD pipelines for API automation in Jenkins, enabling automated execution and reporting.</span></li>
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Delivered against the Retail Transformation program, revamping online and mobile banking applications.</span></li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="test" data-tags="experience leadership">
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">Technical Lead <span class="title-sub">· Wipro Ltd</span></span>
+            <span class="tags"><span class="tag">@experience</span><span class="tag">@ci-cd</span><span class="tag">@leadership</span></span>
+            <span class="test-meta"><span class="meta-main">Dec 2017 – Aug 2018</span><span class="meta-sub">Chennai, India</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
+            <ol class="steps">
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Implemented a Jenkins + Docker CI/CD pipeline reaching 90%+ automated test coverage.</span></li>
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Scaled performance testing by integrating JMeter with cloud-based load generators; mentored a team of 8 QA engineers.</span></li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="test" data-tags="experience">
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">Senior Software Automation Engineer <span class="title-sub">· Newt Global</span></span>
+            <span class="tags"><span class="tag">@experience</span><span class="tag">@bdd</span></span>
+            <span class="test-meta"><span class="meta-main">May 2016 – Nov 2017</span><span class="meta-sub">Chennai, India</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
+            <ol class="steps">
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Built a custom test reporting framework for real-time visibility into results, defects, and quality metrics; championed BDD with Cucumber, raising testing efficiency 30%.</span></li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="test" data-tags="experience">
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">Senior Software Engineer <span class="title-sub">· HCL Technologies Ltd</span></span>
+            <span class="tags"><span class="tag">@experience</span><span class="tag">@tdd</span></span>
+            <span class="test-meta"><span class="meta-main">Dec 2010 – Apr 2016</span><span class="meta-sub">Chennai, India</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
+            <ol class="steps">
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">test.step</code><span>Introduced TDD across the SDLC (30% defect-rate reduction) and delivered automation that cut testing cycles 40% while sustaining quality.</span></li>
+            </ol>
+          </div>
+        </details>
+      </section>
+
+      <!-- ===== credentials.spec.ts ===== -->
+      <section class="spec" id="credentials" aria-labelledby="credentials-h">
+        <div class="spec-head">
+          <h2 id="credentials-h">Certifications &amp; Education <code class="spec-file">credentials.spec.ts</code></h2>
+          <span class="spec-count" data-count></span>
         </div>
-      </div>
-    </section>
+
+        <details class="test assert" data-tags="ai-eval">
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">ISTQB Certified Tester — AI Testing (CT-AI v2.0)</span>
+            <span class="tags"><span class="tag">@certification</span><span class="tag">@ai-eval</span></span>
+            <span class="test-meta"><span class="meta-main">ISTQB</span><span class="meta-sub">certification</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
+            <p class="assertion"><code>expect(certifications).toContain(</code>"ISTQB Certified Tester — AI Testing (CT-AI v2.0)"<code>)</code> <span class="ok">✓ passed</span></p>
+          </div>
+        </details>
+
+        <details class="test assert" data-tags="">
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">ISTQB Certified Tester — Foundation Level (CTFL)</span>
+            <span class="tags"><span class="tag">@certification</span></span>
+            <span class="test-meta"><span class="meta-main">ISTQB</span><span class="meta-sub">certification</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
+            <p class="assertion"><code>expect(certifications).toContain(</code>"ISTQB Certified Tester — Foundation Level (CTFL)"<code>)</code> <span class="ok">✓ passed</span></p>
+          </div>
+        </details>
+
+        <details class="test assert" data-tags="">
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">Bachelor of Computer Applications (BCA) <span class="title-sub">· University of Madras</span></span>
+            <span class="tags"><span class="tag">@education</span></span>
+            <span class="test-meta"><span class="meta-main">2006–2009</span><span class="meta-sub">education</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
+            <p class="assertion"><code>expect(education).toEqual(</code>{ degree: "Bachelor of Computer Applications (BCA)", university: "University of Madras", years: "2006–2009" }<code>)</code> <span class="ok">✓ passed</span></p>
+          </div>
+        </details>
+      </section>
+
+      <!-- ===== contact.spec.ts ===== -->
+      <section class="spec" id="contact" aria-labelledby="contact-h">
+        <div class="spec-head">
+          <h2 id="contact-h">Contact <code class="spec-file">contact.spec.ts</code></h2>
+          <span class="spec-count" data-count></span>
+        </div>
+
+        <details class="test" data-tags="leadership ai-eval" open>
+          <summary>
+            <span class="tick" aria-hidden="true">✓</span>
+            <span class="test-title">Open to remote Lead QA, AI-QE &amp; LLM Evaluation roles</span>
+            <span class="tags"><span class="tag">@available</span><span class="tag">@remote</span></span>
+            <span class="test-meta"><span class="meta-main">Dubai, UAE</span><span class="meta-sub">UAE Golden Visa</span></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="test-body">
+            <p class="prose">Based in Dubai, UAE, and open to remote opportunities and relocation. UAE Golden Visa holder — immediately available, no sponsorship required.</p>
+            <ol class="steps">
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">email</code><span><a href="mailto:shahulhameedmy@gmail.com">shahulhameedmy@gmail.com</a></span></li>
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">linkedin</code><span><a href="https://www.linkedin.com/in/shahulhameedmy" target="_blank" rel="noopener">linkedin.com/in/shahulhameedmy</a></span></li>
+              <li><span class="step-tick" aria-hidden="true">✓</span><code class="step-label">github</code><span><a href="https://github.com/NerdishShah" target="_blank" rel="noopener">github.com/NerdishShah</a></span></li>
+            </ol>
+            <div class="cta">
+              <a class="btn btn-primary" href="mailto:shahulhameedmy@gmail.com">Email me</a>
+              <a class="btn" href="https://www.linkedin.com/in/shahulhameedmy" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="btn" href="https://github.com/NerdishShah" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <p class="empty" id="empty" hidden>No tests match this filter. <button type="button" class="linklike" id="reset-filters">Reset filters</button></p>
+    </div>
   </main>
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <p>© <span id="year">2026</span> Shahul Hameed Mohamed Yaseen · Dubai, UAE</p>
+      <p><span class="foot-tick" aria-hidden="true">✓</span> Report generated for <strong>Shahul Hameed Mohamed Yaseen</strong> · Dubai, UAE · © <span id="year">2026</span></p>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
