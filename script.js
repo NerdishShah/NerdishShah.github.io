@@ -157,6 +157,27 @@
 
   applyFilters();
 
+  /* ---------- Mobile section menu ---------- */
+  var menuBtn = document.getElementById("menu-toggle");
+  var menu = document.getElementById("mobile-menu");
+  function setMenu(open) {
+    if (!menuBtn || !menu) return;
+    menu.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close section menu" : "Open section menu");
+  }
+  if (menuBtn && menu) {
+    menuBtn.addEventListener("click", function () { setMenu(menu.hidden); });
+    menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !menu.hidden) { setMenu(false); menuBtn.focus(); }
+    });
+    document.addEventListener("click", function (e) {
+      if (!menu.hidden && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+    });
+    window.addEventListener("resize", function () { if (window.innerWidth > 900) setMenu(false); });
+  }
+
   /* ---------- Footer year ---------- */
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());

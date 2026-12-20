@@ -284,3 +284,55 @@ h1 { margin: 0; font-size: clamp(32px, 5vw, 50px); line-height: 1.08; letter-spa
   .test > .test-body { display: block; }
 }
 #hero-result { white-space: nowrap; }
+
+/* ===== v3: CV button, role line, mobile menu & filters ===== */
+.roles {
+  display: inline-block; margin: 12px 0 0; padding: 4px 12px; border-radius: 999px;
+  font-family: var(--font-mono); font-size: 12.5px; color: var(--text-2);
+  background: var(--bg-soft); border: 1px solid var(--border);
+}
+.btn-cv { border-color: var(--green); color: var(--green); }
+.btn-cv:hover { background: var(--green-soft); }
+.hl { color: var(--text); font-weight: 600; }
+
+.menu-btn { display: none; }
+.menu-btn .i-close { display: none; }
+.menu-btn[aria-expanded="true"] .i-menu { display: none; }
+.menu-btn[aria-expanded="true"] .i-close { display: block; }
+.mobile-menu {
+  border-top: 1px solid var(--border); background: var(--bg-elev);
+  padding: 6px 12px 10px; display: grid; gap: 2px;
+  max-height: calc(100vh - 60px); overflow-y: auto;
+}
+.mobile-menu a {
+  display: flex; align-items: center; gap: 10px; padding: 11px 10px; border-radius: 8px;
+  color: var(--text); font-weight: 500; font-size: 15px;
+}
+.mobile-menu a:hover, .mobile-menu a:focus-visible { background: var(--bg-soft); text-decoration: none; }
+.mobile-menu code { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+.mm-tick {
+  display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--green-strong); color: var(--on-green); font-size: 10px; font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .menu-btn { display: inline-grid; }
+  html { scroll-padding-top: 64px; }
+}
+@media (min-width: 901px) {
+  .mobile-menu { display: none !important; }
+}
+
+@media (max-width: 768px) {
+  /* Only the slim top bar stays sticky on phones */
+  .toolbar-wrap { position: static; backdrop-filter: none; }
+  .runbar-inner { min-height: 46px; }
+  .filters { flex-wrap: wrap; overflow: visible; width: 100%; padding-bottom: 0; gap: 6px; }
+  .filter { white-space: nowrap; max-width: 100%; }
+  .toolbar-right { margin-left: 0; width: 100%; }
+  .search { flex: 1; min-width: 0; }
+}
+@media (max-width: 420px) {
+  .roles { font-size: 11.5px; padding: 4px 10px; }
+  .cta .btn { flex: 1 1 auto; justify-content: center; }
+}
